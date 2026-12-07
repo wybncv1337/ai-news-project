@@ -8,7 +8,7 @@ class RSSCollector(BaseCollector):
     
     def collect_all(self):
         sources = self.db.get_active_sources('rss')
-        print(f"\n🔍 Найдено RSS-источников: {len(sources)}")
+        print(f"\n Найдено RSS-источников: {len(sources)}")
         
         results = []
         for source in sources:

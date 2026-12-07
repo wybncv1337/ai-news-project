@@ -1,4 +1,4 @@
-# src/alerts/alert_manager.py
+                             
 
 import sqlite3
 import json
@@ -61,7 +61,7 @@ class AlertManager:
         conn.commit()
         conn.close()
 
-        logger.info(f"✅ Алерт '{name}' создан с ID={alert_id}")
+        logger.info(f" Алерт '{name}' создан с ID={alert_id}")
         return alert_id
 
     def get_alerts(self, user_id: str = 'default') -> List[Dict]:
@@ -117,7 +117,7 @@ class AlertManager:
         conn.close()
 
         if deleted:
-            logger.info(f"✅ Алерт {alert_id} удален")
+            logger.info(f" Алерт {alert_id} удален")
         return deleted
 
     def toggle_alert(self, alert_id: int, active: bool) -> bool:
@@ -144,12 +144,12 @@ class AlertManager:
         """
         text_lower = text.lower()
 
-        # Проверка компании
+                           
         if alert['company']:
             if alert['company'].lower() not in text_lower:
                 return None
 
-        # Проверка типа (вакансия/релиз/цена)
+                                             
         if alert['type'] and alert['type'] != 'any':
             type_markers = {
                 'vacancy': ['ваканс', 'hire', 'job', 'salary', 'зарплат'],
@@ -160,13 +160,13 @@ class AlertManager:
             if not any(m in text_lower for m in markers):
                 return None
 
-        # Проверка ключевых слов
+                                
         if alert['keywords']:
             keywords = [k.strip().lower() for k in alert['keywords']]
             if not any(kw in text_lower for kw in keywords):
                 return None
 
-        # Проверка языка (упрощенно)
+                                    
         if alert['language'] and alert['language'] != 'any':
             has_russian = any(c in text_lower for c in 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя')
             if alert['language'] == 'ru' and not has_russian:
@@ -174,7 +174,7 @@ class AlertManager:
             elif alert['language'] == 'en' and has_russian:
                 return None
 
-        # Найдено совпадение
+                            
         return {
             'alert_id': alert['id'],
             'alert_name': alert['name'],

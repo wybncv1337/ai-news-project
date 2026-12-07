@@ -1,4 +1,4 @@
-# src/collectors/collector_manager.py
+                                     
 from src.database.db_manager import DatabaseManager
 from .html_collector import HTMLCollector
 
@@ -11,7 +11,7 @@ class CollectorManager:
 
     def collect_all(self):
         print("\n" + "=" * 60)
-        print("📊 НАЧАЛО СБОРА ДАННЫХ")
+        print(" НАЧАЛО СБОРА ДАННЫХ")
         print("=" * 60)
 
         html_results = self.html.collect_all()

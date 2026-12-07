@@ -9,10 +9,10 @@ import re
 import logging
 from typing import Optional, Tuple, Dict, Any
 
-# Попытка импорта сторонних библиотек
+                                     
 try:
     from langdetect import detect, DetectorFactory, LangDetectException
-    # Фиксируем зерно для воспроизводимости результатов
+                                                       
     DetectorFactory.seed = 42
     LANGLIB = True
 except ImportError:
@@ -26,7 +26,7 @@ except ImportError:
     DATELIB = False
     logging.warning("dateparser не установлен. Нормализация дат отключена.")
 
-# Встроенная библиотека для работы с датами (запасной вариант)
+                                                              
 from datetime import datetime
 
 
@@ -37,7 +37,7 @@ class TextNormalizer:
     """
 
     def __init__(self):
-        # Словарь валют для ручного поиска (если нет currency-parser)
+                                                                     
         self.currency_map = {
             'руб': 'RUB', 'р.': 'RUB', 'rub': 'RUB', 'rur': 'RUB',
             'usd': 'USD', 'доллар': 'USD', '$': 'USD',
@@ -45,17 +45,17 @@ class TextNormalizer:
             'gbp': 'GBP', 'фунт': 'GBP', '£': 'GBP',
             'cny': 'CNY', 'юань': 'CNY', '¥': 'CNY',
         }
-        # Паттерны для поиска дат (ISO, RU, EN)
+                                               
         self.date_patterns = [
-            # ISO format
+                        
             (r'(\d{4})-(\d{1,2})-(\d{1,2})', 'iso'),
-            # RU format: 01.01.2024 or 01.01.24
+                                               
             (r'(\d{1,2})\.(\d{1,2})\.(\d{2,4})', 'ru'),
-            # RU format: 1 января 2024
+                                      
             (r'(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+(\d{4})', 'ru_text'),
-            # EN format: Jan 1, 2024 or January 1 2024
+                                                      
             (r'(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)[.,]?\s+(\d{1,2})[.,]?\s+(\d{4})', 'en_text'),
-            # EN format: 1st January 2024
+                                         
             (r'(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)[.,]?\s+(\d{4})', 'en_text2'),
         ]
 
@@ -72,9 +72,9 @@ class TextNormalizer:
         if not text or not LANGLIB:
             return 'unknown'
 
-        # Очищаем текст от лишних символов для более точного определения
+                                                                        
         clean_text = re.sub(r'[^\w\s]', ' ', text.lower())
-        # Берем первые 1000 символов для скорости
+                                                 
         sample = clean_text[:1000].strip()
 
         if not sample:
@@ -105,14 +105,14 @@ class TextNormalizer:
         if not date_str or not DATELIB:
             return None
 
-        # Настройка языков для dateparser
-        lang_codes = ['ru', 'en']  # По умолчанию ищем и там, и там
+                                         
+        lang_codes = ['ru', 'en']                                  
         if hint_lang == 'ru':
             lang_codes = ['ru']
         elif hint_lang == 'en':
             lang_codes = ['en']
 
-        # Пытаемся распарсить через dateparser (он лучше справляется с текстовыми датами)
+                                                                                         
         parsed_date = dateparser.parse(
             date_str,
             languages=lang_codes,
@@ -125,7 +125,7 @@ class TextNormalizer:
         if parsed_date:
             return parsed_date.strftime('%Y-%m-%d')
 
-        # Если dateparser не сработал, пробуем свои регулярные выражения
+                                                                        
         for pattern, pattern_type in self.date_patterns:
             match = re.search(pattern, date_str, re.IGNORECASE)
             if match:
@@ -143,7 +143,7 @@ class TextNormalizer:
             year, month, day = groups[0], groups[1], groups[2]
         elif pattern_type == 'ru':
             day, month, year = groups[0], groups[1], groups[2]
-            # Преобразуем год в 4-значный
+                                         
             if len(year) == 2:
                 year = '20' + year if int(year) < 50 else '19' + year
         elif pattern_type == 'ru_text':
@@ -152,7 +152,7 @@ class TextNormalizer:
         elif pattern_type in ['en_text', 'en_text2']:
             if pattern_type == 'en_text':
                 month_name, day, year = groups
-            else:  # en_text2
+            else:            
                 day, month_name, year = groups
             month = self._en_month_to_number(month_name)
 
@@ -208,12 +208,12 @@ class TextNormalizer:
         if not text:
             return result
 
-        # Ищем числа, за которыми могут следовать валюты
-        # Простой паттерн: число (с возможными разделителями и суффиксами млн/тыс) + валюта
+                                                        
+                                                                                           
         amount_patterns = [
-            # 1 500 000 руб, 1.5 млн руб
+                                        
             r'(\d+(?:[.,]\d+)?)\s*(?:млн|тыс|million|thousand)?\s*(' + '|'.join(re.escape(key) for key in self.currency_map.keys()) + r')',
-            # $1.5 million, $1500
+                                 
             r'(' + '|'.join(re.escape(key) for key in self.currency_map.keys()) + r')\s*(\d+(?:[.,]\d+)?)\s*(?:млн|тыс|million|thousand)?',
         ]
 
@@ -222,20 +222,20 @@ class TextNormalizer:
             if match:
                 groups = match.groups()
                 if match.group(0)[0].isdigit():
-                    # Число первое
+                                  
                     amount_str, curr_key = groups
                 else:
-                    # Валюта первая
+                                   
                     curr_key, amount_str = groups
 
                 result['original'] = match.group(0)
                 result['currency'] = self.currency_map.get(curr_key.lower(), curr_key.upper())
 
-                # Обработка числа
+                                 
                 amount_str = amount_str.replace(',', '.').replace(' ', '')
                 try:
                     amount = float(amount_str)
-                    # Проверяем множители (млн, тыс)
+                                                    
                     if 'млн' in match.group(0).lower() or 'million' in match.group(0).lower():
                         amount *= 1_000_000
                     elif 'тыс' in match.group(0).lower() or 'thousand' in match.group(0).lower():
@@ -260,18 +260,18 @@ class TextNormalizer:
         if not text:
             return {'language': 'unknown', 'dates': [], 'currencies': []}
 
-        # 1. Определяем язык
+                            
         language = self.detect_language(text)
 
-        # 2. Ищем все даты (простой поиск)
-        # В реальном проекте здесь может быть более сложная логика
+                                          
+                                                                  
         date_mentions = []
-        # Для демонстрации просто берем первую найденную дату
+                                                             
         date = self.normalize_date(text, language)
         if date:
             date_mentions.append(date)
 
-        # 3. Ищем валюты
+                        
         currency_mentions = []
         currency = self.normalize_currency(text)
         if currency['currency']:
@@ -283,12 +283,12 @@ class TextNormalizer:
             'currencies': currency_mentions
         }
 
-# Создаем глобальный экземпляр для удобства использования
+                                                         
 normalizer = TextNormalizer()
 
-# Пример использования
+                      
 if __name__ == '__main__':
-    # Тестовые примеры
+                      
     test_texts = [
         "Компания выпустит новую модель 15 мая 2024 года. Цена составит 2.5 млн руб.",
         "The new car will be released on January 15, 2024. Price: $45,000.",

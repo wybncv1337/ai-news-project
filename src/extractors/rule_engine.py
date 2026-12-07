@@ -10,7 +10,7 @@ from .ai_update_extractor import AIUpdateExtractor
 
 class RuleEngine:
     def __init__(self, db_path=None):
-        # Аргумент сохранён, чтобы старые scripts/run_*.py не падали при запуске.
+                                                                                 
         self.db_path = db_path
         self.extractors = {"tool": AIToolExtractor(), "update": AIUpdateExtractor(), "pricing": AIPricingExtractor()}
 

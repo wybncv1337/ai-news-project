@@ -42,9 +42,6 @@
         <a href="/developers" class="{{ 'active' if path.startswith('/developer') }}"><i class="fa-solid fa-building"></i>Разработчики</a>
         <a href="/weekly-summary" class="{{ 'active' if path == '/weekly-summary' }}"><i class="fa-solid fa-calendar-week"></i>Сводка за неделю</a>
       </nav>
-      <div class="side-note">
-        <b>Как это работает.</b> Карточки собираются с официальных страниц новостей компаний; кнопка «Читать новость» ведёт на конкретный анонс.
-      </div>
     </aside>
     <main>
       {% block content %}{% endblock %}

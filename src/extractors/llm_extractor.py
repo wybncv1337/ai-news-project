@@ -1,4 +1,4 @@
-# src/extractors/llm_extractor.py
+                                 
 
 import json
 import hashlib
@@ -55,20 +55,20 @@ class LLMExtractor:
             if "localhost" in self.base_url or "127.0.0.1" in self.base_url:
                 try:
                     self.client.models.list()
-                    logger.info(f"✅ Ollama клиент инициализирован (модель: {self.model})")
+                    logger.info(f" Ollama клиент инициализирован (модель: {self.model})")
                 except Exception as e:
                     logger.warning(f"Ollama не доступен: {e}")
                     logger.info("   Убедитесь, что Ollama запущен: ollama serve")
                     logger.info("   Скачайте модель: ollama pull qwen2.5:7b")
                     self.mock_mode = True
             else:
-                logger.info(f"✅ LLM клиент инициализирован ({self.base_url}, модель: {self.model})")
+                logger.info(f" LLM клиент инициализирован ({self.base_url}, модель: {self.model})")
         except Exception as e:
             logger.warning(f"Не удалось инициализировать клиент: {e}")
             self.mock_mode = True
 
         if self.mock_mode:
-            logger.warning("⚠️ Работаем в мок-режиме (без реальных LLM запросов)")
+            logger.warning(" Работаем в мок-режиме (без реальных LLM запросов)")
 
     def _get_cache_key(self, text: str) -> str:
         """Создает уникальный ключ кэша на основе текста"""
@@ -143,7 +143,7 @@ class LLMExtractor:
 
     def _extract_mock(self, text: str, source: str = "") -> Dict:
         """Мок-режим для тестирования без API"""
-        # Определяем язык
+                         
         is_russian = any(c in text.lower() for c in 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя')
 
         result = {
@@ -244,7 +244,7 @@ class LLMExtractor:
         """
         self.stats['total_processed'] += 1
 
-        # Проверяем важность текста
+                                   
         if len(text) < Config.IMPORTANCE_THRESHOLD:
             logger.debug(f"Text too short ({len(text)} chars), skipping LLM")
             return {"skipped": "text_too_short", "length": len(text)}
@@ -346,7 +346,7 @@ class LLMExtractor:
                         result = self.extract(item['text'], item.get('source', 'unknown'))
                         results.append(result)
 
-                        # Задержка между запросами (только для онлайн API)
+                                                                          
                         if i + j + 1 < total and not self.mock_mode and "localhost" not in self.base_url:
                             time.sleep(1)
 

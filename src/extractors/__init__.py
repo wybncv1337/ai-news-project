@@ -1,4 +1,4 @@
-# src/extractors/__init__.py
+                            
 
 from .base_extractor import BaseExtractor
 from .vacancy_extractor import VacancyExtractor

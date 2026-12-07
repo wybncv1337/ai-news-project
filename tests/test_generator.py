@@ -70,7 +70,7 @@ class TestDataGenerator:
         ensure_folder('data/test')
         
         num_fact_files = int(num_files * fact_ratio)
-        print(f"📊 Генерация {num_files} тестовых файлов: {num_fact_files} с фактами")
+        print(f" Генерация {num_files} тестовых файлов: {num_fact_files} с фактами")
         
         fact_count = 0
         for i in range(num_files):
@@ -86,5 +86,5 @@ class TestDataGenerator:
             
             write_text_file(f"data/test/doc_{i:03d}.txt", text)
         
-        print(f"✅ Сгенерировано фактов: {fact_count}")
+        print(f" Сгенерировано фактов: {fact_count}")
         return fact_count

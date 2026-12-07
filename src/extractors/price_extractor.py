@@ -7,7 +7,7 @@ class PriceExtractor:
     def extract(self, text):
         facts = []
 
-        # Паттерны для поиска цен
+                                 
         patterns = [
             r'pricing[:\s]+([^.]{10,100})',
             r'price[:\s]+([^.]{10,100})',
@@ -27,7 +27,7 @@ class PriceExtractor:
                     'extracted_by': 'price_extractor'
                 })
 
-        # Если ничего не нашли, сохраняем весь текст
+                                                    
         if not facts:
             facts.append({
                 'value': text[:300],

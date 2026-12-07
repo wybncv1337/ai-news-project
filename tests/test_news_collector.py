@@ -107,12 +107,12 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(news_collector.save_fact(connection, fact), 0, "повтор не должен создавать дубль")
         connection.commit()
 
-        app.init_db()  # пересид демо-витрины не трогает собранные карточки
+        app.init_db()                                                      
         rows = connection.execute("SELECT news_url FROM facts WHERE is_demo = 0").fetchall()
         self.assertEqual([row["news_url"] for row in rows], ["https://example.com/news/v4"])
 
         demo_row = connection.execute("SELECT * FROM facts WHERE is_demo = 1 LIMIT 1").fetchone()
-        # У демо-карточек своей ссылки на статью нет, поэтому берётся страница новостей компании.
+                                                                                                 
         self.assertTrue(app.row_to_fact(demo_row)["news_url"])
         collected_row = connection.execute("SELECT * FROM facts WHERE is_demo = 0 LIMIT 1").fetchone()
         self.assertEqual(app.row_to_fact(collected_row)["news_url"], "https://example.com/news/v4")

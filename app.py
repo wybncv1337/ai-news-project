@@ -31,7 +31,7 @@ def ensure_schema(conn):
     if "news_url" not in columns:
         conn.execute("ALTER TABLE facts ADD COLUMN news_url TEXT")
     if "is_demo" not in columns:
-        # Всё, что попало в базу до появления сборщика, — демонстрационные карточки.
+                                                                                    
         conn.execute("ALTER TABLE facts ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 1")
 
 
@@ -56,12 +56,12 @@ def init_db():
             );
         """)
         ensure_schema(conn)
-        conn.commit()  # ALTER TABLE должен сохраниться даже если пересид не требуется
+        conn.commit()                                                                 
         row = conn.execute("SELECT value FROM app_settings WHERE key = 'demo_seed_version'").fetchone()
         if row and row["value"] == DEMO_SEED_VERSION:
             return
 
-        # Пересид затрагивает только демо-записи: собранные новости остаются в базе.
+                                                                                    
         conn.execute("DELETE FROM facts WHERE is_demo = 1")
         now = datetime.now()
         for fact_type, data, url, days_ago in DEMO_FACTS:
@@ -86,7 +86,7 @@ def row_to_fact(row):
     except (TypeError, json.JSONDecodeError):
         data = {"value": row["fact_data"]}
     developer = data.get("developer")
-    # У собранных новостей ссылка на статью лежит в базе, у демо-карточек — в карте разделов.
+                                                                                             
     news_url = row["news_url"] or developer_site(developer, NEWS_PAGES)
     return {"id": row["id"], "type": row["type"], "data": data, "confidence": row["confidence"], "source_url": row["source_url"], "company_url": developer_site(developer, COMPANY_SITES), "news_url": news_url, "created_at": row["created_at"]}
 

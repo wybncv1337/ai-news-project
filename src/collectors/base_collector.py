@@ -54,7 +54,7 @@ class BaseCollector(ABC):
             existing = cursor.fetchone()
 
             if existing:
-                print(f"   ⏭️ Документ уже существует (hash: {content_hash[:8]}...), пропускаем")
+                print(f"   ⏭ Документ уже существует (hash: {content_hash[:8]}...), пропускаем")
                 return existing[0]
 
             source = self.db.get_source_by_id(source_id)

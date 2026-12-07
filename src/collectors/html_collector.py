@@ -1,4 +1,4 @@
-# src/collectors/html_collector.py
+                                  
 import requests
 import time
 from .base_collector import BaseCollector
@@ -32,7 +32,7 @@ class HTMLCollector(BaseCollector):
             return False, "No URL provided"
 
         try:
-            print(f"   📡 Загрузка: {name}")
+            print(f"    Загрузка: {name}")
             content, status = self.fetch(url)
 
             self.db.save_raw_doc(source_id, content, status, None)
@@ -40,13 +40,13 @@ class HTMLCollector(BaseCollector):
             return True, content
         except requests.exceptions.RequestException as e:
             error_msg = str(e)
-            print(f"   ❌ Ошибка: {error_msg}")
+            print(f"    Ошибка: {error_msg}")
             self.db.add_alert(source_id, 'parse_error', error_msg)
             self.db.save_raw_doc(source_id, '', 0, error_msg)
             return False, error_msg
         except Exception as e:
             error_msg = str(e)
-            print(f"   ❌ Исключение: {error_msg}")
+            print(f"    Исключение: {error_msg}")
             self.db.add_alert(source_id, 'parse_error', error_msg)
             return False, error_msg
 
@@ -55,14 +55,14 @@ class HTMLCollector(BaseCollector):
         results = []
         sources = self.db.get_active_sources('html')
 
-        print(f"\n🔍 Найдено HTML-источников: {len(sources)}")
+        print(f"\n Найдено HTML-источников: {len(sources)}")
 
         for i, source in enumerate(sources):
             source_id = source['id']
             source_name = source.get('name', f'Источник {source_id}')
             source_url = source.get('url', '')
 
-            print(f"\n📡 Обработка: {source_name}")
+            print(f"\n Обработка: {source_name}")
             print(f"   URL: {source_url}")
 
             try:
@@ -78,12 +78,12 @@ class HTMLCollector(BaseCollector):
                 })
 
                 if success:
-                    print(f"   ✅ Успешно: {len(content)} символов")
+                    print(f"    Успешно: {len(content)} символов")
                 else:
-                    print(f"   ❌ Ошибка: {content}")
+                    print(f"    Ошибка: {content}")
 
             except Exception as e:
-                print(f"   ❌ Критическая ошибка: {e}")
+                print(f"    Критическая ошибка: {e}")
                 results.append({
                     'source_id': source_id,
                     'source_name': source_name,

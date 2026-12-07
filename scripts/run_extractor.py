@@ -6,7 +6,7 @@ from src.utils.stats_utils import print_statistics
 
 def main():
     print("="*60)
-    print("🔍 ИЗВЛЕЧЕНИЕ ФАКТОВ")
+    print(" ИЗВЛЕЧЕНИЕ ФАКТОВ")
     print("="*60)
     
     print("\nВыберите источник:")
@@ -19,7 +19,7 @@ def main():
     
     if choice == '1':
         facts = engine.extract_from_clean_docs()
-        print(f"\n✅ Извлечено фактов: {len(facts)}")
+        print(f"\n Извлечено фактов: {len(facts)}")
         
     elif choice == '2':
         folder = input("Введите путь к папке (Enter = data/input): ").strip()
@@ -32,7 +32,7 @@ def main():
         engine.save_results(results)
     
     else:
-        print("❌ Неверный выбор")
+        print(" Неверный выбор")
 
 if __name__ == '__main__':
     main()

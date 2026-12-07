@@ -1,4 +1,4 @@
-# src/extractors/vacancy_extractor.py
+                                     
 
 from .base_extractor import BaseExtractor
 import re
@@ -8,7 +8,7 @@ class VacancyExtractor(BaseExtractor):
     """Экстрактор для поиска вакансий"""
 
     def __init__(self):
-        super().__init__(name="vacancy")  # 👈 Передаем имя
+        super().__init__(name="vacancy")                  
         self.patterns = [
             {
                 'pattern': r'(?:вакансия|требуется|ищем|открыта вакансия|в поиске)\s+([А-Яа-я\s]+)',

@@ -77,7 +77,7 @@ def create_tables():
     conn.commit()
     conn.close()
 
-    print("✅ Таблицы успешно созданы!")
+    print(" Таблицы успешно созданы!")
 
 
 if __name__ == "__main__":

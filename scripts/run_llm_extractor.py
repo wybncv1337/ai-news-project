@@ -1,5 +1,5 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+                     
+                       
 
 """
 Скрипт для запуска LLM-извлечения фактов
@@ -30,7 +30,7 @@ def extract_mock(text: str, source: str = "") -> dict:
         }
     }
 
-    # Поиск вакансий
+                    
     if any(kw in text.lower() for kw in ['ваканс', 'hire', 'job', 'salary', 'зарплат', 'требуется']):
         result["vacancies"].append({
             "position": "Инженер-программист" if is_russian else "Software Engineer",
@@ -40,7 +40,7 @@ def extract_mock(text: str, source: str = "") -> dict:
             "location": "Москва" if is_russian else "Remote"
         })
 
-    # Поиск цен
+               
     if any(kw in text.lower() for kw in ['цена', 'price', 'стоимост', 'руб', '$', '€']):
         result["prices"].append({
             "amount": 2500000 if is_russian else 45000,
@@ -49,7 +49,7 @@ def extract_mock(text: str, source: str = "") -> dict:
             "condition": "new"
         })
 
-    # Поиск релизов
+                   
     if any(kw in text.lower() for kw in ['выпуст', 'release', 'новая модель', 'new model']):
         result["releases"].append({
             "model": "Новая модель 2024" if is_russian else "New Model 2024",
@@ -104,7 +104,7 @@ def load_test_texts():
         "We are hiring a software engineer with salary $120,000 per year.",
     ]
 
-    # Дублируем до 100
+                      
     while len(test_texts) < 100:
         test_texts.extend(test_texts[:100 - len(test_texts)])
 
@@ -118,8 +118,8 @@ def main():
     print("LLM-ИЗВЛЕЧЕНИЕ ФАКТОВ")
     print("=" * 60)
 
-    # Парсим аргументы командной строки
-    source = 'test'  # по умолчанию
+                                       
+    source = 'test'                
     limit = None
 
     if len(sys.argv) > 2:

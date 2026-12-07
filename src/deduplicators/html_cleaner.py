@@ -10,19 +10,19 @@ def clean_html(html_content):
     try:
         soup = BeautifulSoup(html_content, 'html.parser')
 
-        # Удаляем скрипты, стили, навигацию, футеры
+                                                   
         for tag in soup(['script', 'style', 'nav', 'footer', 'header',
                          'aside', 'iframe', 'noscript', 'form']):
             tag.decompose()
 
-        # Извлекаем текст
+                         
         text = soup.get_text(separator=' ')
 
-        # Убираем лишние пробелы
+                                
         text = re.sub(r'\s+', ' ', text)
         text = text.strip()
 
-        # Удаляем очень короткие строки (мусор)
+                                               
         lines = text.split('.')
         good_lines = [line.strip() for line in lines if len(line.strip()) > 30]
 
@@ -40,15 +40,15 @@ def extract_news_text(html_content):
     try:
         soup = BeautifulSoup(html_content, 'html.parser')
 
-        # Удаляем мусор
+                       
         for tag in soup(['script', 'style', 'nav', 'footer', 'header',
                          'aside', 'iframe', 'noscript', 'form', 'menu']):
             tag.decompose()
 
-        # Ищем блоки с новостями
+                                
         news_blocks = []
 
-        # Ищем article, .news, .post и т.д.
+                                           
         for selector in ['article', '.news-item', '.post', '.article',
                          '.news', '[class*="news"]', '[class*="article"]']:
             for element in soup.select(selector):
@@ -57,7 +57,7 @@ def extract_news_text(html_content):
                 if len(text) > 50:
                     news_blocks.append(text)
 
-        # Если ничего не нашли — берём весь текст
+                                                 
         if not news_blocks:
             text = soup.get_text(separator=' ')
             text = re.sub(r'\s+', ' ', text)

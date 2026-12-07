@@ -1,4 +1,4 @@
-# src/extractors/release_extractor.py
+                                     
 
 from .base_extractor import BaseExtractor
 import re
@@ -34,7 +34,7 @@ class ReleaseExtractor(BaseExtractor):
                 'subtype': 'date',
                 'confidence': 0.95
             },
-            # Английские релизы
+                               
             {
                 'pattern': r'(?:releases|launches|introduces|announces|presents)\s+([A-Za-z0-9\s]+)',
                 'type': 'release',

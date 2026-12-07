@@ -1,4 +1,4 @@
-# src/metrics/metrics_calculator.py
+                                   
 
 import sqlite3
 import json
@@ -183,7 +183,7 @@ class MetricsCalculator:
                 else:
                     data = row[0] if len(row) > 0 else ""
 
-                # Парсим данные
+                               
                 if isinstance(data, str) and data.startswith('{'):
                     try:
                         data_dict = json.loads(data)

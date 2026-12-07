@@ -110,7 +110,7 @@ class DatabaseManager:
 
             conn.commit()
 
-            # Добавляем тестовые источники
+                                          
             cursor.execute("SELECT COUNT(*) FROM sources")
             if cursor.fetchone()[0] == 0:
                 sources = [
@@ -169,7 +169,7 @@ class DatabaseManager:
             return cursor.lastrowid
 
     def add_alert(self, source_id, alert_type, message):
-        print(f"⚠️ ALERT: source={source_id}, type={alert_type}, message={message}")
+        print(f" ALERT: source={source_id}, type={alert_type}, message={message}")
         return True
 
     def get_stats(self):
@@ -179,24 +179,24 @@ class DatabaseManager:
 
             stats = {}
 
-            # Количество источников
+                                   
             cursor.execute("SELECT COUNT(*) FROM sources")
             stats['sources'] = cursor.fetchone()[0]
 
-            # Количество raw документов
+                                       
             cursor.execute("SELECT COUNT(*) FROM raw_docs")
             stats['raw_docs'] = cursor.fetchone()[0]
 
-            # Количество clean документов
+                                         
             cursor.execute("SELECT COUNT(*) FROM clean_docs")
             stats['clean_docs'] = cursor.fetchone()[0]
 
-            # Количество фактов по типам
+                                        
             for fact_type in ['vacancy', 'release', 'price']:
                 cursor.execute("SELECT COUNT(*) FROM facts WHERE type = ?", (fact_type,))
                 stats[f'facts_{fact_type}'] = cursor.fetchone()[0]
 
-            # Всего фактов
+                          
             cursor.execute("SELECT COUNT(*) FROM facts")
             stats['facts_total'] = cursor.fetchone()[0]
 

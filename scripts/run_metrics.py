@@ -1,5 +1,5 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+                     
+                       
 
 import sys
 from pathlib import Path
@@ -23,7 +23,7 @@ def main():
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # Считаем статистику
+                            
         cursor.execute("SELECT COUNT(*) FROM raw_docs")
         total_docs = cursor.fetchone()[0]
 
@@ -40,7 +40,7 @@ def main():
         print(f"   Всего вакансий: {total_vacancies}")
         print(f"   Всего релизов: {total_releases}")
 
-        # Сохраняем отчет
+                         
         report = {
             'generated_at': datetime.now().isoformat(),
             'news_tempo': {'total': total_docs},

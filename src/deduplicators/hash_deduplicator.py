@@ -13,11 +13,11 @@ class HashDeduplicator:
         if not text:
             return ""
 
-        # Если это HTML — очищаем
+                                 
         if '<' in text and '>' in text:
             return clean_html(text)
 
-        # Иначе просто чистим пробелы
+                                     
         text = re.sub(r'\s+', ' ', text)
         return text.strip()
 
@@ -36,12 +36,12 @@ class HashDeduplicator:
 
             if 'hash' not in columns:
                 cursor.execute('ALTER TABLE clean_docs ADD COLUMN hash TEXT')
-                print("   ✅ Добавлена колонка hash")
+                print("    Добавлена колонка hash")
 
             cursor.execute('SELECT id, raw_content FROM raw_docs WHERE raw_content IS NOT NULL')
             rows = cursor.fetchall()
 
-            print(f"\n🔄 Найдено документов: {len(rows)}")
+            print(f"\n Найдено документов: {len(rows)}")
 
             cleaned_count = 0
             duplicate_count = 0
@@ -51,11 +51,11 @@ class HashDeduplicator:
                 raw_content = row[1]
 
                 if raw_content:
-                    # Извлекаем новости из HTML
+                                               
                     news_blocks = extract_news_text(raw_content)
 
                     for news_text in news_blocks:
-                        if len(news_text) < 100:  # Пропускаем короткие
+                        if len(news_text) < 100:                       
                             continue
 
                         clean_content = self.clean_text(news_text)
@@ -72,12 +72,12 @@ class HashDeduplicator:
                             duplicate_count += 1
 
             conn.commit()
-            print(f"✅ Уникальных документов: {cleaned_count}")
-            print(f"⏭️ Дубликатов: {duplicate_count}")
+            print(f" Уникальных документов: {cleaned_count}")
+            print(f"⏭ Дубликатов: {duplicate_count}")
             return True
 
         except Exception as e:
-            print(f"❌ Ошибка: {e}")
+            print(f" Ошибка: {e}")
             import traceback
             traceback.print_exc()
             return False

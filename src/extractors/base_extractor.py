@@ -1,4 +1,4 @@
-# src/extractors/base_extractor.py
+                                  
 
 import re
 from abc import ABC, abstractmethod

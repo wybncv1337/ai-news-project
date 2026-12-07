@@ -1,9 +1,9 @@
-# src/config.py
+               
 import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-# Загружаем .env файл
+                     
 load_dotenv()
 
 

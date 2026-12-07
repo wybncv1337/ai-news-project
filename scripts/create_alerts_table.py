@@ -101,7 +101,7 @@ def create_alerts_table():
 
     conn.commit()
     conn.close()
-    print("✅ Таблицы для алертов созданы")
+    print(" Таблицы для алертов созданы")
 
 
 if __name__ == "__main__":

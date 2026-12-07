@@ -33,7 +33,7 @@ REQUEST_TIMEOUT = 30
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
 DELAY_BETWEEN_REQUESTS = 1.0
 
-# Ссылки на служебные разделы новостями не считаются.
+                                                     
 JUNK_PATH_PARTS = ("about", "careers", "jobs", "contact", "legal", "privacy", "terms", "support", "login", "signin", "subscribe", "newsletter", "authors", "tag/", "category/", "/feed")
 JUNK_TITLES = {"read more", "подробнее", "learn more", "смотреть все", "view all", "subscribe", "подписаться", "share", "поделиться"}
 CATEGORY_KEYWORDS = {
@@ -186,7 +186,7 @@ def collect(source, session, connection, limit, dry_run=False):
     try:
         articles = extract_articles(fetch(listing_url, session), listing_url, limit)
     except requests.RequestException as error:
-        print(f"   ⚠️ {developer}: раздел недоступен ({error.__class__.__name__})")
+        print(f"    {developer}: раздел недоступен ({error.__class__.__name__})")
         return 0, 0
 
     saved = 0
@@ -195,7 +195,7 @@ def collect(source, session, connection, limit, dry_run=False):
             summary = extract_summary(fetch(article["url"], session))
         except requests.RequestException as error:
             summary = ""
-            print(f"   ⚠️ {developer}: текст статьи не загружен ({error.__class__.__name__})")
+            print(f"    {developer}: текст статьи не загружен ({error.__class__.__name__})")
         fact = build_fact(developer, article, summary)
         if dry_run:
             print(f"   • [{fact['type']}] {article['title'][:60]} → {article['url']}")
@@ -223,7 +223,7 @@ def main():
     session = requests.Session()
     found = written = 0
     for source in sources:
-        print(f"\n📡 {source['developer']}: {source['url']}")
+        print(f"\n {source['developer']}: {source['url']}")
         source_found, source_saved = collect(source, session, connection, args.limit, args.dry_run)
         found += source_found
         written += source_saved
@@ -232,7 +232,7 @@ def main():
     if connection:
         connection.commit()
         connection.close()
-    print(f"\n✅ Найдено статей: {found}, новых карточек: {written}")
+    print(f"\n Найдено статей: {found}, новых карточек: {written}")
     return 0
 
 

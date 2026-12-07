@@ -10,7 +10,7 @@ from tests.test_generator import TestDataGenerator
 
 def run_test():
     print("="*60)
-    print("🧪 ТЕСТ ИЗВЛЕЧЕНИЯ ФАКТОВ")
+    print(" ТЕСТ ИЗВЛЕЧЕНИЯ ФАКТОВ")
     print("="*60)
     
     generator = TestDataGenerator()
@@ -26,15 +26,15 @@ def run_test():
     found_facts = stats['total_facts']
     if expected_facts > 0:
         percent = (found_facts / expected_facts) * 100
-        print(f"\n🎯 Ожидалось фактов: {expected_facts}")
-        print(f"🔍 Найдено фактов: {found_facts}")
-        print(f"📊 Процент обнаружения: {percent:.1f}%")
+        print(f"\n Ожидалось фактов: {expected_facts}")
+        print(f" Найдено фактов: {found_facts}")
+        print(f" Процент обнаружения: {percent:.1f}%")
         
         if percent >= 60:
-            print("\n✅ ТЕСТ ПРОЙДЕН: >= 60% фактов найдено")
+            print("\n ТЕСТ ПРОЙДЕН: >= 60% фактов найдено")
             return True
         else:
-            print("\n❌ ТЕСТ НЕ ПРОЙДЕН: меньше 60%")
+            print("\n ТЕСТ НЕ ПРОЙДЕН: меньше 60%")
             return False
     return False
 
