@@ -79,8 +79,8 @@ a:focus-visible, button:focus-visible, .form-control:focus-visible, .form-select
   * { transition: none !important; }
 }
 .side-label { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); padding: 16px 10px 8px; font-family: "JetBrains Mono", monospace; }
-.side-nav { display: flex; flex-direction: column; justify-content: space-evenly; flex: 1; margin: 8px 0; gap: 8px; }
-.side-nav a { position: relative; display: flex; align-items: center; gap: 15px; color: var(--muted); text-decoration: none; padding: 22px 18px; border-radius: 10px; border: 1px solid transparent; font-weight: 600; font-size: 17px; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.side-nav { display: flex; flex-direction: column; flex: 1; margin: 10px 0; gap: 10px; }
+.side-nav a { position: relative; flex: 1; display: flex; align-items: center; gap: 15px; color: var(--muted); text-decoration: none; padding: 22px 18px; border-radius: 10px; border: 1px solid transparent; font-weight: 600; font-size: 17px; transition: background 0.15s, color 0.15s, border-color 0.15s; }
 .side-nav a:hover { background: var(--panel-2); color: var(--ink); }
 .side-nav a i { width: 22px; text-align: center; opacity: 0.75; font-size: 18px; }
 .side-nav a.active { background: var(--panel-2); border-color: var(--edge); color: #fff; font-weight: 700; }
