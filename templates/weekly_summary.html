@@ -66,17 +66,17 @@
       x: data.news_by_day.map(day => day.date),
       y: data.news_by_day.map(day => day.count),
       type: 'bar',
-      marker: { color: '#6366f1', line: { width: 0 } },
+      marker: { color: '#38bdf8', line: { width: 0 } },
       hovertemplate: '%{x}<br>Событий: %{y}<extra></extra>'
     }], {
       margin: { t: 10, r: 10, b: 42, l: 40 },
       height: 280,
       bargap: 0.4,
-      font: { family: 'Manrope, sans-serif', color: '#6f6a88', size: 12 },
+      font: { family: "'JetBrains Mono', monospace", color: '#8a949e', size: 12 },
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
-      yaxis: { rangemode: 'tozero', dtick: 1, gridcolor: '#eceaf7', zeroline: false },
-      xaxis: { tickformat: '%d %b', gridcolor: '#eceaf7', zeroline: false },
+      yaxis: { rangemode: 'tozero', dtick: 1, gridcolor: '#262d33', zeroline: false },
+      xaxis: { tickformat: '%d %b', gridcolor: '#262d33', zeroline: false },
       showlegend: false,
       hovermode: 'x'
     }, { displayModeBar: false, responsive: true });

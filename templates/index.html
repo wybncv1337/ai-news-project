@@ -44,10 +44,10 @@
       <span class="hint">Столбики — типы событий по дням, линия — среднее за 7 дней</span>
     </div>
     <ul class="legend">
-      <li><span style="--tone: #6366f1"></span>Инструменты</li>
-      <li><span style="--tone: #22c55e"></span>Обновления</li>
-      <li><span style="--tone: #f59e0b"></span>Тарифы</li>
-      <li><span style="--tone: #181233"></span>Среднее за 7 дней</li>
+      <li><span style="--tone: #38bdf8"></span>Инструменты</li>
+      <li><span style="--tone: #34d399"></span>Обновления</li>
+      <li><span style="--tone: #ff8a5c"></span>Тарифы</li>
+      <li><span style="--tone: #e9ecef"></span>Среднее за 7 дней</li>
     </ul>
   </div>
   <div id="chart"></div>
@@ -62,9 +62,9 @@
 <script>
   const badge = { tool: 'Инструмент', update: 'Обновление', pricing: 'Тариф' };
   const series = {
-    tool: { label: 'Инструменты', color: '#6366f1' },
-    update: { label: 'Обновления', color: '#22c55e' },
-    pricing: { label: 'Тарифы и лимиты', color: '#f59e0b' }
+    tool: { label: 'Инструменты', color: '#38bdf8' },
+    update: { label: 'Обновления', color: '#34d399' },
+    pricing: { label: 'Тарифы и лимиты', color: '#ff8a5c' }
   };
 
   function esc(value) {
@@ -123,7 +123,7 @@
       type: 'scatter',
       mode: 'lines',
       name: 'Среднее за 7 дней',
-      line: { color: '#181233', width: 2.5, shape: 'spline' },
+      line: { color: '#e9ecef', width: 2.5, shape: 'spline' },
       hovertemplate: '%{x}<br>Среднее за 7 дней: %{y}<extra></extra>'
     });
     Plotly.newPlot('chart', traces, {
@@ -131,14 +131,14 @@
       height: 330,
       barmode: 'stack',
       bargap: 0.32,
-      font: { family: 'Manrope, sans-serif', color: '#6f6a88', size: 12 },
+      font: { family: "'JetBrains Mono', monospace", color: '#8a949e', size: 12 },
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
-      yaxis: { title: '', rangemode: 'tozero', dtick: 1, gridcolor: '#eceaf7', zeroline: false },
-      xaxis: { tickformat: '%d %b', nticks: 10, gridcolor: '#eceaf7', zeroline: false },
+      yaxis: { title: '', rangemode: 'tozero', dtick: 1, gridcolor: '#262d33', zeroline: false },
+      xaxis: { tickformat: '%d %b', nticks: 10, gridcolor: '#262d33', zeroline: false },
       legend: { orientation: 'h', y: 1.14, font: { size: 12 } },
       hovermode: 'x unified',
-      hoverlabel: { bgcolor: '#fff', bordercolor: '#e7e5f4', font: { color: '#181233' } }
+      hoverlabel: { bgcolor: '#1d2329', bordercolor: '#2b333b', font: { color: '#e9ecef' } }
     }, { displayModeBar: false, responsive: true });
   }
 
