@@ -86,8 +86,6 @@ a:focus-visible, button:focus-visible, .form-control:focus-visible, .form-select
 .side-nav a.active { background: var(--panel-2); border-color: var(--edge); color: #fff; font-weight: 700; }
 .side-nav a.active::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: var(--amber); }
 .side-nav a.active i { opacity: 1; color: var(--amber); }
-.sidebar-foot { border-top: 1px solid var(--edge-soft); padding: 14px 10px 2px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--faint); letter-spacing: 0.08em; text-transform: uppercase; }
-
 /* ── Шапка страницы ──────────────────────────────────────── */
 .page-head { position: relative; background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; padding: 26px 28px 24px; box-shadow: var(--shadow); margin-bottom: 20px; overflow: hidden; }
 .page-head::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: repeating-linear-gradient(90deg, var(--amber) 0 14px, transparent 14px 22px); opacity: 0.85; }
@@ -182,7 +180,7 @@ a.chip:hover { border-color: var(--amber); color: var(--amber); }
   .layout { grid-template-columns: 1fr; }
   .sidebar { position: static; min-height: 0; flex-direction: row; align-items: center; gap: 14px; overflow-x: auto; padding: 14px 16px; border-radius: 14px; }
   .brand { padding: 0; border-bottom: 0; flex: 0 0 auto; }
-  .side-label, .live-tag, .sidebar-foot { display: none; }
+  .side-label, .live-tag { display: none; }
   .side-nav { flex-direction: row; gap: 6px; margin: 0; }
   .side-nav a { margin: 0; padding: 10px 14px; white-space: nowrap; font-size: 15px; }
   .side-nav a.active::before { display: none; }
