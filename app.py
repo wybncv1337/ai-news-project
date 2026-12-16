@@ -8,7 +8,7 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request
 from flask_cors import CORS
 
-from demo_data import DEMO_FACTS, DEMO_SEED_VERSION, DEVELOPER_SITES, DEVELOPER_NEWS_PAGES
+from demo_data import DEMO_FACTS, DEMO_SEED_VERSION, DEVELOPER_SITES, DEVELOPER_NEWS_PAGES, TIMELINE_EVENTS
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "ai_radar.db"
@@ -188,6 +188,17 @@ def get_weekly_summary():
         if developer:
             developer_counts[developer] = developer_counts.get(developer, 0) + 1
     return jsonify({"news_by_day": [{"date": date, "count": count} for date, count in sorted(by_day.items())], "new_tools": sum(f["type"] == "tool" for f in facts), "new_updates": sum(f["type"] == "update" for f in facts), "new_pricing": sum(f["type"] == "pricing" for f in facts), "top_developers": [{"name": name, "count": count} for name, count in sorted(developer_counts.items(), key=lambda item: item[1], reverse=True)[:10]]})
+
+
+@app.route("/timeline")
+def timeline_page():
+    return render_template("timeline.html")
+
+
+@app.route("/api/timeline")
+def get_timeline():
+    events = [{"year": e["year"], "title": e["title"], "description": e["description"], "importance": e["importance"], "url": e["url"]} for e in TIMELINE_EVENTS]
+    return jsonify(events)
 
 
 init_db()

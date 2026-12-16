@@ -175,3 +175,17 @@ _EVENTS = [
 
                                                                          
 DEMO_FACTS = [(*event, days_ago) for event, days_ago in zip(_EVENTS, day_schedule(len(_EVENTS)))]
+
+
+TIMELINE_EVENTS = [
+    {"year": 1956, "title": "Конференция в Дартмуте", "description": "Термин «искусственный интеллект» впервые использован на конференции.", "importance": 95, "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop"},
+    {"year": 1966, "title": "ELIZA", "description": "Первый чат-бот, имитирующий психотерапевта.", "importance": 70, "url": "https://en.wikipedia.org/wiki/ELIZA"},
+    {"year": 1980, "title": "Экспертные системы", "description": "Программы, которые принимают решения как специалисты в узкой области.", "importance": 60, "url": "https://en.wikipedia.org/wiki/Expert_system"},
+    {"year": 1997, "title": "Deep Blue", "description": "Компьютер IBM обыграл чемпиона мира по шахматам Гарри Каспарова.", "importance": 85, "url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)"},
+    {"year": 2012, "title": "AlexNet", "description": "Нейросеть показала прорыв в распознавании изображений (начало глубокого обучения).", "importance": 90, "url": "https://en.wikipedia.org/wiki/AlexNet"},
+    {"year": 2016, "title": "AlphaGo", "description": "Программа Google обыграла чемпиона мира в го.", "importance": 88, "url": "https://en.wikipedia.org/wiki/AlphaGo"},
+    {"year": 2020, "title": "GPT-3", "description": "Языковая модель OpenAI с 175 млрд параметров.", "importance": 92, "url": "https://openai.com/blog/gpt-3/"},
+    {"year": 2022, "title": "ChatGPT", "description": "Чат-бот от OpenAI стал доступен широкой публике.", "importance": 98, "url": "https://openai.com/chatgpt"},
+    {"year": 2023, "title": "GPT-4", "description": "Мультимодальная модель от OpenAI.", "importance": 95, "url": "https://openai.com/gpt-4"},
+    {"year": 2024, "title": "Sora", "description": "Генерация видео из текста от OpenAI.", "importance": 80, "url": "https://openai.com/sora"},
+]
