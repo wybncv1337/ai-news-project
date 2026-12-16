@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head">
+  <p class="eyebrow">Обзор рынка ИИ</p>
+  <h1>Что изменилось за последние два месяца</h1>
+  <p>Новые инструменты, обновления сервисов и правки тарифов — каждая карточка ведёт на страницу компании-разработчика и на конкретный анонс.</p>
+</header>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="stat">
+      <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <div class="stat-value" id="all">—</div>
+      <div class="stat-label">Всего событий</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat" style="--tone: var(--tool)">
+      <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
+      <div class="stat-value" id="tools">—</div>
+      <div class="stat-label">Новые инструменты</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat" style="--tone: var(--update)">
+      <div class="stat-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+      <div class="stat-value" id="updates">—</div>
+      <div class="stat-label">Обновления</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="stat" style="--tone: var(--pricing)">
+      <div class="stat-icon"><i class="fa-solid fa-tags"></i></div>
+      <div class="stat-value" id="pricing">—</div>
+      <div class="stat-label">Тарифы и лимиты</div>
+    </div>
+  </div>
+</div>
+
+<section class="panel mb-4">
+  <div class="panel-head">
+    <div>
+      <h2>Динамика событий за 60 дней</h2>
+      <span class="hint">Столбики — типы событий по дням, линия — среднее за 7 дней</span>
+    </div>
+    <ul class="legend">
+      <li><span style="--tone: #38bdf8"></span>Инструменты</li>
+      <li><span style="--tone: #34d399"></span>Обновления</li>
+      <li><span style="--tone: #ff8a5c"></span>Тарифы</li>
+      <li><span style="--tone: #e9ecef"></span>Среднее за 7 дней</li>
+    </ul>
+  </div>
+  <div id="chart"></div>
+</section>
+
+<div class="section-title">
+  <h2>Последние события</h2>
+  <a href="/facts-feed">Вся лента <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+</div>
+<div id="facts"></div>
+
+<script>
+  const badge = { tool: 'Инструмент', update: 'Обновление', pricing: 'Тариф' };
+  const series = {
+    tool: { label: 'Инструменты', color: '#38bdf8' },
+    update: { label: 'Обновления', color: '#34d399' },
+    pricing: { label: 'Тарифы и лимиты', color: '#ff8a5c' }
+  };
+
+  function esc(value) {
+    const node = document.createElement('span');
+    node.textContent = value || '';
+    return node.innerHTML;
+  }
+
+  function link(url, title, icon, primary) {
+    if (!url) return '';
+    return `<a class="link-btn${primary ? ' primary' : ''}" href="${esc(url)}" target="_blank" rel="noopener"><i class="fa-solid ${icon}"></i>${title}</a>`;
+  }
+
+  function card(f) {
+    const d = f.data;
+    const developer = d.developer ? `<a class="chip" href="/developer/${encodeURIComponent(d.developer)}"><i class="fa-solid fa-building"></i>${esc(d.developer)}</a>` : '';
+    const category = d.category ? `<span class="chip">${esc(d.category)}</span>` : '';
+    const price = d.price ? `<div class="price-note"><i class="fa-solid fa-tag"></i>${esc(d.price)}</div>` : '';
+    return `<article class="fact-card is-${f.type}">
+      <div class="fact-top">
+        <span class="type-badge">${badge[f.type]}</span>
+        ${developer}${category}
+        <span class="fact-date"><i class="fa-regular fa-calendar"></i>${dateLabel(f.created_at)}</span>
+      </div>
+      <h3>${esc(d.name || d.value)}</h3>
+      <p class="desc">${esc(d.description || '')}</p>
+      ${price}
+      <div class="fact-links">
+        ${link(f.news_url, 'Читать новость', 'fa-newspaper', true)}
+        ${link(f.company_url, 'Сайт компании', 'fa-building')}
+        ${link(f.source_url, 'Сайт продукта', 'fa-arrow-up-right-from-square')}
+      </div>
+    </article>`;
+  }
+
+  function moving(values, size) {
+    return values.map((value, index) => {
+      const part = values.slice(Math.max(0, index - size + 1), index + 1);
+      return +(part.reduce((sum, item) => sum + item, 0) / part.length).toFixed(2);
+    });
+  }
+
+  function chart(days) {
+    const x = days.map(day => day.date);
+    const traces = Object.keys(series).map(type => ({
+      x: x,
+      y: days.map(day => day[type]),
+      type: 'bar',
+      name: series[type].label,
+      marker: { color: series[type].color },
+      hovertemplate: `%{x}<br>${series[type].label}: %{y}<extra></extra>`
+    }));
+    traces.push({
+      x: x,
+      y: moving(days.map(day => day.total), 7),
+      type: 'scatter',
+      mode: 'lines',
+      name: 'Среднее за 7 дней',
+      line: { color: '#e9ecef', width: 2.5, shape: 'spline' },
+      hovertemplate: '%{x}<br>Среднее за 7 дней: %{y}<extra></extra>'
+    });
+    Plotly.newPlot('chart', traces, {
+      margin: { t: 10, r: 10, b: 42, l: 44 },
+      height: 330,
+      barmode: 'stack',
+      bargap: 0.32,
+      font: { family: "'JetBrains Mono', monospace", color: '#8a949e', size: 12 },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      yaxis: { title: '', rangemode: 'tozero', dtick: 1, gridcolor: '#262d33', zeroline: false },
+      xaxis: { tickformat: '%d %b', nticks: 10, gridcolor: '#262d33', zeroline: false },
+      legend: { orientation: 'h', y: 1.14, font: { size: 12 } },
+      hovermode: 'x unified',
+      hoverlabel: { bgcolor: '#1d2329', bordercolor: '#2b333b', font: { color: '#e9ecef' } }
+    }, { displayModeBar: false, responsive: true });
+  }
+
+  async function load() {
+    const metrics = await (await fetch('/api/metrics')).json();
+    all.textContent = metrics.total_facts;
+    tools.textContent = metrics.total_tools;
+    updates.textContent = metrics.total_updates;
+    pricing.textContent = metrics.total_pricing;
+    chart(metrics.daily_stats);
+    const feed = await (await fetch('/api/facts?limit=5')).json();
+    facts.innerHTML = feed.facts.map(card).join('') || '<div class="empty"><i class="fa-regular fa-folder-open"></i>Событий пока нет.</div>';
+  }
+
+  load();
+</script>
+{% endblock %}
