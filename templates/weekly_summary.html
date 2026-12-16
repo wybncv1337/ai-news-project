@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head">
+  <p class="eyebrow">Итоги за 7 дней</p>
+  <h1>Сводка за неделю</h1>
+  <p>Чем рынок ИИ жил в последние семь дней: сколько появилось инструментов, обновлений и правок тарифов.</p>
+</header>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="stat" style="--tone: var(--tool)">
+      <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
+      <div class="stat-value" id="tools">—</div>
+      <div class="stat-label">Новые инструменты</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat" style="--tone: var(--update)">
+      <div class="stat-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+      <div class="stat-value" id="updates">—</div>
+      <div class="stat-label">Обновления</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat" style="--tone: var(--pricing)">
+      <div class="stat-icon"><i class="fa-solid fa-tags"></i></div>
+      <div class="stat-value" id="pricing">—</div>
+      <div class="stat-label">Изменения тарифов</div>
+    </div>
+  </div>
+</div>
+
+<section class="panel mb-4">
+  <div class="panel-head">
+    <div>
+      <h2>Активность по дням</h2>
+      <span class="hint">Сколько событий попадало в ленту за каждый день недели</span>
+    </div>
+  </div>
+  <div id="chart"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Самые упоминаемые разработчики</h2>
+      <span class="hint">Топ недели по количеству событий</span>
+    </div>
+  </div>
+  <div id="developers"></div>
+</section>
+
+<script>
+  function esc(value) {
+    const node = document.createElement('span');
+    node.textContent = value || '';
+    return node.innerHTML;
+  }
+
+  async function load() {
+    const data = await (await fetch('/api/weekly-summary')).json();
+    tools.textContent = data.new_tools;
+    updates.textContent = data.new_updates;
+    pricing.textContent = data.new_pricing;
+    Plotly.newPlot('chart', [{
+      x: data.news_by_day.map(day => day.date),
+      y: data.news_by_day.map(day => day.count),
+      type: 'bar',
+      marker: { color: '#38bdf8', line: { width: 0 } },
+      hovertemplate: '%{x}<br>Событий: %{y}<extra></extra>'
+    }], {
+      margin: { t: 10, r: 10, b: 42, l: 40 },
+      height: 280,
+      bargap: 0.4,
+      font: { family: "'JetBrains Mono', monospace", color: '#8a949e', size: 12 },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      yaxis: { rangemode: 'tozero', dtick: 1, gridcolor: '#262d33', zeroline: false },
+      xaxis: { tickformat: '%d %b', gridcolor: '#262d33', zeroline: false },
+      showlegend: false,
+      hovermode: 'x'
+    }, { displayModeBar: false, responsive: true });
+    developers.innerHTML = data.top_developers.length
+      ? data.top_developers.map((item, index) => `<div class="rank-row">
+          <span class="rank-pos">${index + 1}</span>
+          <a href="/developer/${encodeURIComponent(item.name)}">${esc(item.name)}</a>
+          <span class="rank-count">${item.count}</span>
+        </div>`).join('')
+      : '<div class="empty"><i class="fa-regular fa-calendar"></i>За неделю новых событий не было.</div>';
+  }
+
+  load();
+</script>
+{% endblock %}
