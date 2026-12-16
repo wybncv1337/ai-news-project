@@ -13,7 +13,7 @@
 </section>
 
 <section class="panel">
-  <div class="panel-head"><h2>Все события</h2></div>
+  <div class="panel-head"><h2>События</h2></div>
   <div id="timeline-list"></div>
 </section>
 
@@ -28,40 +28,48 @@
       type: 'scatter',
       text: data.map(e => e.title),
       textposition: 'top center',
+      textfont: { family: '"JetBrains Mono", monospace', size: 11, color: '#8a949e' },
       marker: {
-        size: data.map(e => e.importance / 3),
+        size: data.map(e => e.importance / 2.5),
         color: data.map(e => e.importance),
         colorscale: 'Viridis',
         showscale: true,
-        colorbar: { title: 'Важность' }
+        colorbar: { title: { text: 'Важность', font: { family: '"JetBrains Mono", monospace' } } }
       },
       hovertemplate: '<b>%{text}</b><br>Год: %{x}<br>Важность: %{y}<extra></extra>',
       customdata: data.map(e => e.url)
     };
 
     Plotly.newPlot('timeline-chart', [trace], {
-      title: 'История ИИ',
-      xaxis: { title: 'Год', tickmode: 'linear' },
-      yaxis: { title: 'Важность события', range: [0, 100] },
+      title: { text: 'История ИИ', font: { family: '"Golos Text", sans-serif' } },
+      xaxis: { title: { text: 'Год', font: { family: '"JetBrains Mono", monospace' } }, tickmode: 'linear', dtick: 5, gridcolor: '#2b333b', zeroline: false },
+      yaxis: { title: { text: 'Важность события', font: { family: '"JetBrains Mono", monospace' } }, range: [0, 105], gridcolor: '#2b333b', zeroline: false },
       hovermode: 'closest',
       paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)'
-    }, { displayModeBar: false });
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      margin: { t: 50, r: 20, b: 50, l: 60 }
+    }, { displayModeBar: false, responsive: true });
 
-    document.getElementById('timeline-chart').on('plotly_click', function(eventData) {
+    // Клик по точке — открывает ссылку
+    const chart = document.getElementById('timeline-chart');
+    chart.on('plotly_click', function(eventData) {
       const point = eventData.points[0];
       if (point && point.customdata) {
         window.open(point.customdata, '_blank');
       }
     });
 
+    // Список событий ниже графика
     const list = document.getElementById('timeline-list');
     list.innerHTML = data.map(e => `
-      <div class="timeline-item mb-3 p-3 border rounded">
-        <strong>${e.year}</strong> — ${e.title}<br>
-        <small>${e.description}</small>
-        <a href="${e.url}" class="btn btn-sm btn-primary mt-2">Читать подробнее</a>
-      </div>
+      <article class="timeline-item mb-3 p-3 rounded" style="background: var(--panel); border: 1px solid var(--edge); transition: border-color 0.15s;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 8px;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--amber); font-size: 16px;">${e.year}</span>
+          <strong style="font-size: 17px;">${e.title}</strong>
+        </div>
+        <p class="desc" style="margin: 0 0 10px;">${e.description}</p>
+        <a class="link-btn primary" href="${e.url}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Читать подробнее</a>
+      </article>
     `).join('');
   }
 
