@@ -21,47 +21,45 @@
   async function load() {
     const data = await (await fetch('/api/timeline')).json();
 
-    // Чередуем события сверху/снизу, чтобы подписи не накладывались
-    const up = [], down = [];
-    data.forEach((e, i) => (i % 2 === 0 ? up : down).push(e));
-
-    const mk = (arr, side) => ({
-      x: arr.map(e => e.year),
-      y: arr.map(() => 0),
-      mode: 'markers+text',
+    // График важности vs время: точечки маленькие, оси широкие, подписи только при наведении.
+    const scatter = {
+      x: data.map(e => e.year),
+      y: data.map(e => e.importance),
+      mode: 'markers',
       type: 'scatter',
-      text: arr.map(e => e.title),
-      textposition: side === 'up' ? 'top center' : 'bottom center',
-      textfont: { family: '"JetBrains Mono", monospace', size: 11, color: '#cfd6dd' },
       marker: {
-        size: arr.map(e => 9 + e.importance / 3),
-        color: arr.map(e => e.importance),
+        size: 7,
+        color: data.map(e => e.importance),
         colorscale: [[0, '#3a434d'], [1, '#ffb224']],
         cmin: 0, cmax: 100,
         line: { color: '#0e1114', width: 1 }
       },
-      customdata: arr.map(e => [e.title, e.description, e.year, e.importance, e.url]),
+      customdata: data.map(e => [e.title, e.description, e.year, e.importance, e.url]),
       hovertemplate: '<b>%{customdata[0]}</b><br>%{customdata[2]} · важность %{customdata[3]}<br>%{customdata[1]}<extra></extra>'
-    });
+    };
 
-    const traces = [mk(up, 'up'), mk(down, 'down')];
+    // Средняя важность по годам — сглаженный тренд развития
+    const byYear = {};
+    data.forEach(e => { (byYear[e.year] = byYear[e.year] || []).push(e.importance); });
+    const years = Object.keys(byYear).map(Number).sort((a, b) => a - b);
+    const avg = years.map(y => +(byYear[y].reduce((s, v) => s + v, 0) / byYear[y].length).toFixed(1));
+    const trend = {
+      x: years, y: avg,
+      mode: 'lines',
+      type: 'scatter',
+      line: { color: '#38bdf8', width: 2, shape: 'spline' },
+      name: 'Средняя важность по году',
+      hovertemplate: 'Год %{x}<br>средняя важность: %{y}<extra></extra>'
+    };
 
-    // Нитка таймлайна по горизонтали
-    traces.push({
-      x: [1940, 2026], y: [0, 0],
-      mode: 'lines', type: 'scatter',
-      line: { color: '#3a434d', width: 2 },
-      hoverinfo: 'skip', showlegend: false
-    });
-
-    Plotly.newPlot('timeline-chart', traces, {
-      xaxis: { title: { text: 'Год', font: { family: '"JetBrains Mono", monospace', color: '#8a949e' } }, tickfont: { family: '"JetBrains Mono", monospace', color: '#8a949e' }, dtick: 5, gridcolor: '#21282f', zeroline: false, range: [1940, 2027] },
-      yaxis: { show: false, range: [-2.1, 2.1] },
+    Plotly.newPlot('timeline-chart', [scatter, trend], {
+      xaxis: { title: { text: 'Год', font: { family: '"JetBrains Mono", monospace', color: '#8a949e' } }, tickfont: { family: '"JetBrains Mono", monospace', color: '#8a949e' }, dtick: 10, gridcolor: '#21282f', zeroline: false, range: [1940, 2027] },
+      yaxis: { title: { text: 'Важность события', font: { family: '"JetBrains Mono", monospace', color: '#8a949e' } }, tickfont: { family: '"JetBrains Mono", monospace', color: '#8a949e' }, range: [0, 110], gridcolor: '#21282f', zeroline: false },
       hovermode: 'closest',
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
-      margin: { t: 70, r: 30, b: 60, l: 30 },
-      shapes: [{ type: 'line', x0: 1940, x1: 2026, y0: 0, y1: 0, line: { color: '#3a434d', width: 2 } }]
+      margin: { t: 30, r: 30, b: 60, l: 60 },
+      legend: { font: { family: '"JetBrains Mono", monospace', size: 11, color: '#8a949e' } }
     }, { displayModeBar: false, responsive: true });
 
     // Клик по точке — открывает ссылку
