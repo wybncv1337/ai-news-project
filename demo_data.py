@@ -197,9 +197,6 @@ TIMELINE_EVENTS = [
     {"year": 2019, "title": "GPT-2", "description": "Языковая модель, показавшая впечатляющую способность к генерации текста.", "importance": 90, "url": "https://en.wikipedia.org/wiki/GPT-2"},
     {"year": 2020, "title": "GPT-3", "description": "Языковая модель OpenAI с 175 млрд параметров.", "importance": 92, "url": "https://openai.com/blog/gpt-3/"},
     {"year": 2021, "title": "Динамика генеративных моделей и диффузий", "description": "Диффузионные модели и генерация изображений становятся доступны широко.", "importance": 86, "url": "https://en.wikipedia.org/wiki/Diffusion_model"},
-    {"year": 2022, "title": "ChatGPT", "description": "Чат-бот от OpenAI стал доступен широкой публике.", "importance": 98, "url": "https://openai.com/chatgpt"},
-    {"year": 2023, "title": "GPT-4", "description": "Мультимодальная модель от OpenAI.", "importance": 95, "url": "https://openai.com/gpt-4"},
-    {"year": 2023, "title": "LaMDA и чат-боты на основе LLM", "description": "Многострочные языковые модели становятся основами современных ассистентов.", "importance": 90, "url": "https://en.wikipedia.org/wiki/LaMDA"},
-    {"year": 2024, "title": "Sora", "description": "Генерация видео из текста от OpenAI.", "importance": 82, "url": "https://openai.com/sora"},
-    {"year": 2024, "title": "Мультимодальные ИИ-ассистенты", "description": "Ассистенты обрабатывают текст, изображения и звук в одном диалоге.", "importance": 90, "url": "https://en.wikipedia.org/wiki/Multimodal_model"},
+    {"year": 2022, "title": "Создание Чата ГПТ", "description": "ChatGPT от OpenAI запущен для широкой публики — революция доступа к генеративному ИИ.", "importance": 99, "url": "https://openai.com/chatgpt"},
+    {"year": 2025, "title": "Развитие ИИ-агентов", "description": "Агенты ИИ становятся самостоятельными: выполняют задачи, используют инструменты и планируют действия.", "importance": 94, "url": "https://en.wikipedia.org/wiki/Agent_(artificial_intelligence)"},
 ]
