@@ -21,41 +21,55 @@
   async function load() {
     const data = await (await fetch('/api/timeline')).json();
 
-    const trace = {
-      x: data.map(e => e.year),
-      y: data.map(e => e.importance),
+    // Чередуем события сверху/снизу, чтобы подписи не накладывались
+    const up = [], down = [];
+    data.forEach((e, i) => (i % 2 === 0 ? up : down).push(e));
+
+    const mk = (arr, side) => ({
+      x: arr.map(e => e.year),
+      y: arr.map(() => 0),
       mode: 'markers+text',
       type: 'scatter',
-      text: data.map(e => e.title),
-      textposition: 'top center',
-      textfont: { family: '"JetBrains Mono", monospace', size: 11, color: '#8a949e' },
+      text: arr.map(e => e.title),
+      textposition: side === 'up' ? 'top center' : 'bottom center',
+      textfont: { family: '"JetBrains Mono", monospace', size: 11, color: '#cfd6dd' },
       marker: {
-        size: data.map(e => e.importance / 2.5),
-        color: data.map(e => e.importance),
-        colorscale: 'Viridis',
-        showscale: true,
-        colorbar: { title: { text: 'Важность', font: { family: '"JetBrains Mono", monospace' } } }
+        size: arr.map(e => 9 + e.importance / 3),
+        color: arr.map(e => e.importance),
+        colorscale: [[0, '#3a434d'], [1, '#ffb224']],
+        cmin: 0, cmax: 100,
+        line: { color: '#0e1114', width: 1 }
       },
-      hovertemplate: '<b>%{text}</b><br>Год: %{x}<br>Важность: %{y}<extra></extra>',
-      customdata: data.map(e => e.url)
-    };
+      customdata: arr.map(e => [e.title, e.description, e.year, e.importance, e.url]),
+      hovertemplate: '<b>%{customdata[0]}</b><br>%{customdata[2]} · важность %{customdata[3]}<br>%{customdata[1]}<extra></extra>'
+    });
 
-    Plotly.newPlot('timeline-chart', [trace], {
-      title: { text: 'История ИИ', font: { family: '"Golos Text", sans-serif' } },
-      xaxis: { title: { text: 'Год', font: { family: '"JetBrains Mono", monospace' } }, tickmode: 'linear', dtick: 5, gridcolor: '#2b333b', zeroline: false },
-      yaxis: { title: { text: 'Важность события', font: { family: '"JetBrains Mono", monospace' } }, range: [0, 105], gridcolor: '#2b333b', zeroline: false },
+    const traces = [mk(up, 'up'), mk(down, 'down')];
+
+    // Нитка таймлайна по горизонтали
+    traces.push({
+      x: [1940, 2026], y: [0, 0],
+      mode: 'lines', type: 'scatter',
+      line: { color: '#3a434d', width: 2 },
+      hoverinfo: 'skip', showlegend: false
+    });
+
+    Plotly.newPlot('timeline-chart', traces, {
+      xaxis: { title: { text: 'Год', font: { family: '"JetBrains Mono", monospace', color: '#8a949e' } }, tickfont: { family: '"JetBrains Mono", monospace', color: '#8a949e' }, dtick: 5, gridcolor: '#21282f', zeroline: false, range: [1940, 2027] },
+      yaxis: { show: false, range: [-2.1, 2.1] },
       hovermode: 'closest',
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
-      margin: { t: 50, r: 20, b: 50, l: 60 }
+      margin: { t: 70, r: 30, b: 60, l: 30 },
+      shapes: [{ type: 'line', x0: 1940, x1: 2026, y0: 0, y1: 0, line: { color: '#3a434d', width: 2 } }]
     }, { displayModeBar: false, responsive: true });
 
     // Клик по точке — открывает ссылку
     const chart = document.getElementById('timeline-chart');
     chart.on('plotly_click', function(eventData) {
       const point = eventData.points[0];
-      if (point && point.customdata) {
-        window.open(point.customdata, '_blank');
+      if (point && point.customdata && point.customdata[4]) {
+        window.open(point.customdata[4], '_blank');
       }
     });
 
